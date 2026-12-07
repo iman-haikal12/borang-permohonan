@@ -3,10 +3,12 @@ session_start();
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>Permohonan Biasiswa</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borang Permohonan Biasiswa</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
@@ -15,53 +17,62 @@ session_start();
 
     <div class="container mt-5">
 
-        <div class="card shadow">
+        <div class="card shadow p-4">
 
-            <div class="card-header bg-primary text-white">
-                <h3 class="text-center">Borang Permohonan Biasiswa</h3>
-            </div>
+            <h2 class="text-center mb-4">
+                Borang Permohonan Biasiswa
+            </h2>
 
-            <div class="card-body">
+            <form action="proses.php" method="POST">
 
-                <?php
-                // Cookies
-                if (isset($_COOKIE['nama'])) {
-                    echo "<div class='alert alert-success'>";
-                    echo "Selamat datang semula, " . htmlspecialchars($_COOKIE['nama']);
-                    echo "</div>";
-                }
+                <!-- Nama -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Nama <span class="text-danger">*</span>
+                    </label>
 
-                // Session
-                if (isset($_SESSION['nama'])) {
-                    echo "<div class='alert alert-info'>";
-                    echo "Session aktif untuk: " . htmlspecialchars($_SESSION['nama']);
-                    echo "</div>";
-                }
-                ?>
+                    <input type="text" name="nama" class="form-control"
+                        value="<?php echo htmlspecialchars($_SESSION['nama'] ?? ''); ?>" required>
+                </div>
 
-                <form action="proses.php" method="POST">
+                <!-- No Matriks -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        No Matriks <span class="text-danger">*</span>
+                    </label>
 
-                    <label>Nama Penuh <span class="text-danger">*</span></label>
-                    <input type="text" name="nama" class="form-control mb-3" required>
+                    <input type="text" name="matrik" class="form-control"
+                        value="<?php echo htmlspecialchars($_SESSION['matrik'] ?? ''); ?>" required>
+                </div>
 
-                    <label>Nombor Matriks <span class="text-danger">*</span></label>
-                    <input type="text" name="matrik" class="form-control mb-3" required>
+                <!-- Kursus -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Nama Kursus <span class="text-danger">*</span>
+                    </label>
 
-                    <label>Nama Kursus <span class="text-danger">*</span></label>
-                    <input type="text" name="kursus" class="form-control mb-3" required>
+                    <input type="text" name="kursus" class="form-control"
+                        value="<?php echo htmlspecialchars($_SESSION['kursus'] ?? ''); ?>" required>
+                </div>
 
-                    <label>Nama Universiti / Politeknik <span class="text-danger">*</span></label>
-                    <input type="text" name="universiti" class="form-control mb-3" required>
+                <!-- Universiti -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Nama Uni / Poli <span class="text-danger">*</span>
+                    </label>
 
-                    <p class="text-danger small">* Wajib diisi</p>
+                    <input type="text" name="universiti" class="form-control"
+                        value="<?php echo htmlspecialchars($_SESSION['universiti'] ?? ''); ?>" required>
+                </div>
 
-                    <button type="submit" name="hantar" class="btn btn-primary w-100">
-                        Hantar
-                    </button>
+                <p class="text-danger">* Wajib diisi</p>
 
-                </form>
+                <button type="submit" name="submit" class="btn btn-primary w-100">
+                    Hantar Permohonan
+                </button>
 
-            </div>
+            </form>
+
         </div>
 
     </div>
