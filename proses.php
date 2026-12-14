@@ -2,44 +2,98 @@
 <?php
 session_start();
 
-$conn = mysqli_connect("localhost", "root", "", "db_biasiswa");
+// Ambil data daripada borang
+$nama = trim($_POST['nama'] ?? '');
+$matrik = trim($_POST['matrik'] ?? '');
+$kursus = trim($_POST['kursus'] ?? '');
+$universiti = trim($_POST['universiti'] ?? '');
 
-if (!$conn) {
-    die("Database connection failed");
+// Validation PHP
+$errors = [];
+
+if ($nama == '') {
+    $errors['nama'] = "Nama wajib diisi";
 }
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($matrik == '') {
+    $errors['matrik'] = "No matriks wajib diisi";
+}
 
-    $nama = $_POST['nama'];
-    $matrik = $_POST['matrik'];
-    $kursus = $_POST['kursus'];
-    $universiti = $_POST['universiti'];
+if ($kursus == '') {
+    $errors['kursus'] = "Nama kursus wajib diisi";
+}
 
-    // Simpan data dalam Session
-    $_SESSION['nama'] = $nama;
-    $_SESSION['matrik'] = $matrik;
-    $_SESSION['kursus'] = $kursus;
-    $_SESSION['universiti'] = $universiti;
+if ($universiti == '') {
+    $errors['universiti'] = "Nama universiti wajib diisi";
+}
 
-    // Simpan data dalam Cookies selama 30 saat
-    setcookie("nama", $nama, time() + 30, "/");
-    setcookie("matrik", $matrik, time() + 30, "/");
-    setcookie("kursus", $kursus, time() + 30, "/");
-    setcookie("universiti", $universiti, time() + 30, "/");
+// Jika terdapat error
+if (!empty($errors)) {
 
-    // Simpan data dalam MySQL
-    $stmt = mysqli_prepare($conn, "INSERT INTO permohonan (nama, matrik, kursus, universiti) VALUES (?, ?, ?, ?)");
+    $_SESSION['errors'] = $errors;
 
-    mysqli_stmt_bind_param($stmt, "ssss", $nama, $matrik, $kursus, $universiti);
+    $_SESSION['old_data'] = [
+        'nama' => $nama,
+        'matrik' => $matrik,
+        'kursus' => $kursus,
+        'universiti' => $universiti
+    ];
 
-    mysqli_stmt_execute($stmt);
-
-    mysqli_stmt_close($stmt);
-
-    // Kembali ke index.php
     header("Location: index.php");
     exit();
 }
 
+// Simpan data dalam Session
+$_SESSION['nama'] = $nama;
+$_SESSION['matrik'] = $matrik;
+$_SESSION['kursus'] = $kursus;
+$_SESSION['universiti'] = $universiti;
+
+// Simpan data dalam Cookies selama 10 saat
+$cookie_time = time() + 10;
+
+setcookie("nama", $nama, $cookie_time, "/");
+setcookie("matrik", $matrik, $cookie_time, "/");
+setcookie("kursus", $kursus, $cookie_time, "/");
+setcookie("universiti", $universiti, $cookie_time, "/");
+
+// Sambungan database
+$conn = mysqli_connect(
+    "localhost",
+    "root",
+    "",
+    "db_permohonan"
+);
+
+if (!$conn) {
+    die("Database connection failed: " . mysqli_connect_error());
+}
+
+// UPDATE rekod sedia ada
+$sql = "UPDATE permohonan
+        SET nama = ?,
+            matrik = ?,
+            kursus = ?,
+            universiti = ?
+        WHERE id = 1";
+
+$stmt = mysqli_prepare($conn, $sql);
+
+mysqli_stmt_bind_param(
+    $stmt,
+    "ssss",
+    $nama,
+    $matrik,
+    $kursus,
+    $universiti
+);
+
+mysqli_stmt_execute($stmt);
+
+mysqli_stmt_close($stmt);
 mysqli_close($conn);
+
+// Kembali ke index.php
+header("Location: index.php?papar=session");
+exit();
 ?>

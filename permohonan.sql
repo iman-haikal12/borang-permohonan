@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 07, 2026 at 08:05 AM
+-- Generation Time: Dec 14, 2026 at 05:32 AM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.30
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `db_biasiswa`
+-- Database: `db_permohonan`
 --
 
 -- --------------------------------------------------------
@@ -29,11 +29,18 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `permohonan` (
   `id` int NOT NULL,
-  `nama` varchar(100) DEFAULT NULL,
+  `nama` varchar(120) NOT NULL,
   `matrik` varchar(30) DEFAULT NULL,
-  `kursus` varchar(100) DEFAULT NULL,
-  `universiti` varchar(150) DEFAULT NULL
+  `kursus` varchar(120) NOT NULL,
+  `universiti` varchar(120) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `permohonan`
+--
+
+INSERT INTO `permohonan` (`id`, `nama`, `matrik`, `kursus`, `universiti`) VALUES
+(1, 'iman', '18DIT24F1012', 'Diploma Teknologi Maklumat', 'PTSS');
 
 --
 -- Indexes for dumped tables
@@ -53,7 +60,7 @@ ALTER TABLE `permohonan`
 -- AUTO_INCREMENT for table `permohonan`
 --
 ALTER TABLE `permohonan`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

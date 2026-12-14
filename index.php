@@ -2,7 +2,7 @@
 <?php
 session_start();
 
-// Tentukan jenis data yang hendak dipaparkan
+// Paparan data
 $papar = $_GET['papar'] ?? 'session';
 
 // Data asal daripada Session
@@ -28,15 +28,20 @@ if ($papar == 'cookies') {
 // Papar data MySQL
 elseif ($papar == 'sql') {
 
-    $conn = mysqli_connect("localhost", "root", "", "db_biasiswa");
+    $conn = mysqli_connect(
+        "localhost",
+        "root",
+        "",
+        "db_permohonan"
+    );
 
     if (!$conn) {
-        die("Database connection failed");
+        die("Database connection failed: " . mysqli_connect_error());
     }
 
     $result = mysqli_query(
         $conn,
-        "SELECT * FROM permohonan ORDER BY id DESC LIMIT 1"
+        "SELECT * FROM permohonan WHERE id = 1"
     );
 
     if ($row = mysqli_fetch_assoc($result)) {
@@ -48,19 +53,23 @@ elseif ($papar == 'sql') {
             'universiti' => $row['universiti']
         ];
 
-    } else {
-
-        $data = [
-            'nama' => '',
-            'matrik' => '',
-            'kursus' => '',
-            'universiti' => ''
-        ];
-
     }
 
     mysqli_close($conn);
 }
 
+// Papar error validation
+$errors = $_SESSION['errors'] ?? [];
+unset($_SESSION['errors']);
+
+// Papar semula data jika validation gagal
+if (isset($_SESSION['old_data'])) {
+
+    $data = $_SESSION['old_data'];
+    unset($_SESSION['old_data']);
+
+}
+
 // Panggil fail interface
 require 'borang.view.php';
+?>

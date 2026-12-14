@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 
 <head>
     <meta charset="UTF-8">
@@ -7,7 +8,8 @@
 
     <title>Permohonan Biasiswa</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 </head>
 
 <body class="bg-light">
@@ -16,7 +18,7 @@
 
     <div class="card shadow p-4">
 
-        <!-- BUTTON SESSION COOKIES MYSQL -->
+        <!-- BUTTON SESSION, COOKIES DAN MYSQL -->
         <div class="d-flex justify-content-end gap-2 mb-4">
 
             <a href="index.php?papar=session"
@@ -36,14 +38,12 @@
 
         </div>
 
-        <!-- TAJUK -->
         <h2 class="text-center mb-4">
             Permohonan Biasiswa
         </h2>
 
         <!-- BORANG -->
-        <form action="proses.php" method="POST"
-              id="borang" novalidate>
+        <form action="proses.php" method="POST">
 
             <!-- NAMA -->
             <div class="mb-4">
@@ -56,10 +56,13 @@
                        name="nama"
                        class="form-control"
                        placeholder="Masukkan nama"
-                       value="<?php echo htmlspecialchars($data['nama']); ?>"
-                       required>
+                       value="<?php echo htmlspecialchars($data['nama']); ?>">
 
-                <small class="text-danger error-message"></small>
+                <?php if (isset($errors['nama'])): ?>
+                    <small class="text-danger">
+                        <?php echo $errors['nama']; ?>
+                    </small>
+                <?php endif; ?>
 
             </div>
 
@@ -74,10 +77,13 @@
                        name="matrik"
                        class="form-control"
                        placeholder="Masukkan no matriks"
-                       value="<?php echo htmlspecialchars($data['matrik']); ?>"
-                       required>
+                       value="<?php echo htmlspecialchars($data['matrik']); ?>">
 
-                <small class="text-danger error-message"></small>
+                <?php if (isset($errors['matrik'])): ?>
+                    <small class="text-danger">
+                        <?php echo $errors['matrik']; ?>
+                    </small>
+                <?php endif; ?>
 
             </div>
 
@@ -92,10 +98,13 @@
                        name="kursus"
                        class="form-control"
                        placeholder="Masukkan nama kursus"
-                       value="<?php echo htmlspecialchars($data['kursus']); ?>"
-                       required>
+                       value="<?php echo htmlspecialchars($data['kursus']); ?>">
 
-                <small class="text-danger error-message"></small>
+                <?php if (isset($errors['kursus'])): ?>
+                    <small class="text-danger">
+                        <?php echo $errors['kursus']; ?>
+                    </small>
+                <?php endif; ?>
 
             </div>
 
@@ -110,10 +119,13 @@
                        name="universiti"
                        class="form-control"
                        placeholder="Masukkan nama universiti"
-                       value="<?php echo htmlspecialchars($data['universiti']); ?>"
-                       required>
+                       value="<?php echo htmlspecialchars($data['universiti']); ?>">
 
-                <small class="text-danger error-message"></small>
+                <?php if (isset($errors['universiti'])): ?>
+                    <small class="text-danger">
+                        <?php echo $errors['universiti']; ?>
+                    </small>
+                <?php endif; ?>
 
             </div>
 
@@ -121,8 +133,7 @@
                 * Wajib diisi
             </p>
 
-            <button type="submit"
-                    class="btn btn-primary w-100">
+            <button type="submit" class="btn btn-primary w-100">
                 Submit
             </button>
 
@@ -131,53 +142,6 @@
     </div>
 
 </div>
-
-<!-- VALIDATION -->
-<script>
-
-document.getElementById("borang").addEventListener("submit", function(event) {
-
-    let inputs = this.querySelectorAll("input[required]");
-    let valid = true;
-
-    inputs.forEach(function(input) {
-
-        let error = input.parentElement.querySelector(".error-message");
-
-        if (input.value.trim() === "") {
-
-            error.textContent = "Ruangan ini wajib diisi";
-            valid = false;
-
-        } else {
-
-            error.textContent = "";
-
-        }
-
-    });
-
-    if (!valid) {
-        event.preventDefault();
-    }
-
-});
-
-document.querySelectorAll("#borang input").forEach(function(input) {
-
-    input.addEventListener("input", function() {
-
-        let error = this.parentElement.querySelector(".error-message");
-
-        if (this.value.trim() !== "") {
-            error.textContent = "";
-        }
-
-    });
-
-});
-
-</script>
 
 </body>
 </html>
