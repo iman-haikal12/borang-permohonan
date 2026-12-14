@@ -12,7 +12,7 @@
 
 <body class="bg-light">
 
-    <div class="container-fluid mt-3 px-4">
+    <div class="container mt-5">
 
         <div class="card shadow p-4">
 
@@ -37,6 +37,7 @@
                 Permohonan Biasiswa
             </h2>
 
+            <!-- BORANG -->
             <form action="proses.php" method="POST">
 
                 <!-- NAMA -->
@@ -46,8 +47,8 @@
                         Nama <span class="text-danger">*</span>
                     </label>
 
-                    <input type="text" name="nama" class="form-control"
-                        value="<?php echo htmlspecialchars($data['nama'], ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="text" name="nama" class="form-control" placeholder="Masukkan nama"
+                        value="<?php echo htmlspecialchars($data['nama']); ?>">
 
                     <?php if (isset($errors['nama'])): ?>
                         <small class="text-danger">
@@ -64,8 +65,8 @@
                         No Matriks <span class="text-danger">*</span>
                     </label>
 
-                    <input type="text" name="matrik" class="form-control"
-                        value="<?php echo htmlspecialchars($data['matrik'], ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="text" name="matrik" class="form-control" placeholder="Masukkan no matriks"
+                        value="<?php echo htmlspecialchars($data['matrik']); ?>">
 
                     <?php if (isset($errors['matrik'])): ?>
                         <small class="text-danger">
@@ -75,15 +76,15 @@
 
                 </div>
 
-                <!-- NAMA KURSUS -->
+                <!-- KURSUS -->
                 <div class="mb-4">
 
                     <label class="form-label">
                         Nama Kursus <span class="text-danger">*</span>
                     </label>
 
-                    <input type="text" name="kursus" class="form-control"
-                        value="<?php echo htmlspecialchars($data['kursus'], ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="text" name="kursus" class="form-control" placeholder="Masukkan nama kursus"
+                        value="<?php echo htmlspecialchars($data['kursus']); ?>">
 
                     <?php if (isset($errors['kursus'])): ?>
                         <small class="text-danger">
@@ -93,15 +94,15 @@
 
                 </div>
 
-                <!-- NAMA UNIVERSITI -->
+                <!-- UNIVERSITI -->
                 <div class="mb-4">
 
                     <label class="form-label">
                         Nama Uni / Poli <span class="text-danger">*</span>
                     </label>
 
-                    <input type="text" name="universiti" class="form-control"
-                        value="<?php echo htmlspecialchars($data['universiti'], ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="text" name="universiti" class="form-control" placeholder="Masukkan nama universiti"
+                        value="<?php echo htmlspecialchars($data['universiti']); ?>">
 
                     <?php if (isset($errors['universiti'])): ?>
                         <small class="text-danger">

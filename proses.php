@@ -42,13 +42,13 @@ if (!empty($errors)) {
     exit();
 }
 
-// Simpan data dalam SESSION
+// Simpan data dalam Session
 $_SESSION['nama'] = $nama;
 $_SESSION['matrik'] = $matrik;
 $_SESSION['kursus'] = $kursus;
 $_SESSION['universiti'] = $universiti;
 
-// Simpan COOKIES selama 5 minit
+// Simpan data dalam Cookies selama 5 minit
 $cookie_time = time() + 300;
 
 setcookie("nama", $nama, $cookie_time, "/");
@@ -56,7 +56,7 @@ setcookie("matrik", $matrik, $cookie_time, "/");
 setcookie("kursus", $kursus, $cookie_time, "/");
 setcookie("universiti", $universiti, $cookie_time, "/");
 
-// Sambungan DATABASE
+// Sambungan database
 $conn = mysqli_connect(
     "localhost",
     "root",
@@ -68,19 +68,32 @@ if (!$conn) {
     die("Database connection failed: " . mysqli_connect_error());
 }
 
-// UPDATE SAHAJA - TIADA INSERT
-$sql = "UPDATE permohonan
-        SET nama = ?,
-            matrik = ?,
-            kursus = ?,
-            universiti = ?
-        WHERE id = 1";
+// Semak sama ada rekod id = 1 sudah wujud
+$check = mysqli_query(
+    $conn,
+    "SELECT id FROM permohonan WHERE id = 1"
+);
+
+if (mysqli_num_rows($check) > 0) {
+
+    // Jika rekod wujud, UPDATE data
+    $sql = "UPDATE permohonan
+            SET nama = ?,
+                matrik = ?,
+                kursus = ?,
+                universiti = ?
+            WHERE id = 1";
+
+} else {
+
+    // Jika jadual kosong, INSERT rekod pertama
+    $sql = "INSERT INTO permohonan
+            (id, nama, matrik, kursus, universiti)
+            VALUES (1, ?, ?, ?, ?)";
+
+}
 
 $stmt = mysqli_prepare($conn, $sql);
-
-if (!$stmt) {
-    die("SQL Error: " . mysqli_error($conn));
-}
 
 mysqli_stmt_bind_param(
     $stmt,
@@ -91,14 +104,12 @@ mysqli_stmt_bind_param(
     $universiti
 );
 
-if (!mysqli_stmt_execute($stmt)) {
-    die("Update failed: " . mysqli_stmt_error($stmt));
-}
+mysqli_stmt_execute($stmt);
 
 mysqli_stmt_close($stmt);
 mysqli_close($conn);
 
-// Kembali ke index
+// Kembali ke index.php
 header("Location: index.php?papar=session");
 exit();
 ?>
