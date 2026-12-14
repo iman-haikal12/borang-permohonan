@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -43,21 +42,21 @@ if (!empty($errors)) {
     exit();
 }
 
-// Simpan data dalam Session
+// Simpan data dalam SESSION
 $_SESSION['nama'] = $nama;
 $_SESSION['matrik'] = $matrik;
 $_SESSION['kursus'] = $kursus;
 $_SESSION['universiti'] = $universiti;
 
-// Simpan data dalam Cookies selama 10 saat
-$cookie_time = time() + 10;
+// Simpan COOKIES selama 5 minit
+$cookie_time = time() + 300;
 
 setcookie("nama", $nama, $cookie_time, "/");
 setcookie("matrik", $matrik, $cookie_time, "/");
 setcookie("kursus", $kursus, $cookie_time, "/");
 setcookie("universiti", $universiti, $cookie_time, "/");
 
-// Sambungan database
+// Sambungan DATABASE
 $conn = mysqli_connect(
     "localhost",
     "root",
@@ -69,7 +68,7 @@ if (!$conn) {
     die("Database connection failed: " . mysqli_connect_error());
 }
 
-// UPDATE rekod sedia ada
+// UPDATE SAHAJA - TIADA INSERT
 $sql = "UPDATE permohonan
         SET nama = ?,
             matrik = ?,
@@ -78,6 +77,10 @@ $sql = "UPDATE permohonan
         WHERE id = 1";
 
 $stmt = mysqli_prepare($conn, $sql);
+
+if (!$stmt) {
+    die("SQL Error: " . mysqli_error($conn));
+}
 
 mysqli_stmt_bind_param(
     $stmt,
@@ -88,12 +91,14 @@ mysqli_stmt_bind_param(
     $universiti
 );
 
-mysqli_stmt_execute($stmt);
+if (!mysqli_stmt_execute($stmt)) {
+    die("Update failed: " . mysqli_stmt_error($stmt));
+}
 
 mysqli_stmt_close($stmt);
 mysqli_close($conn);
 
-// Kembali ke index.php
+// Kembali ke index
 header("Location: index.php?papar=session");
 exit();
 ?>

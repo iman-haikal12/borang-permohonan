@@ -1,20 +1,31 @@
-
 <?php
 session_start();
 
-// Paparan data
+// Paparan default
 $papar = $_GET['papar'] ?? 'session';
 
-// Data asal daripada Session
+// Data kosong
 $data = [
-    'nama' => $_SESSION['nama'] ?? '',
-    'matrik' => $_SESSION['matrik'] ?? '',
-    'kursus' => $_SESSION['kursus'] ?? '',
-    'universiti' => $_SESSION['universiti'] ?? ''
+    'nama' => '',
+    'matrik' => '',
+    'kursus' => '',
+    'universiti' => ''
 ];
 
-// Papar data Cookies
-if ($papar == 'cookies') {
+// Papar SESSION
+if ($papar == 'session') {
+
+    $data = [
+        'nama' => $_SESSION['nama'] ?? '',
+        'matrik' => $_SESSION['matrik'] ?? '',
+        'kursus' => $_SESSION['kursus'] ?? '',
+        'universiti' => $_SESSION['universiti'] ?? ''
+    ];
+
+}
+
+// Papar COOKIES
+elseif ($papar == 'cookies') {
 
     $data = [
         'nama' => $_COOKIE['nama'] ?? '',
@@ -25,7 +36,7 @@ if ($papar == 'cookies') {
 
 }
 
-// Papar data MySQL
+// Papar MYSQL
 elseif ($papar == 'sql') {
 
     $conn = mysqli_connect(
@@ -39,10 +50,9 @@ elseif ($papar == 'sql') {
         die("Database connection failed: " . mysqli_connect_error());
     }
 
-    $result = mysqli_query(
-        $conn,
-        "SELECT * FROM permohonan WHERE id = 1"
-    );
+    $sql = "SELECT * FROM permohonan WHERE id = 1";
+
+    $result = mysqli_query($conn, $sql);
 
     if ($row = mysqli_fetch_assoc($result)) {
 
@@ -58,7 +68,7 @@ elseif ($papar == 'sql') {
     mysqli_close($conn);
 }
 
-// Papar error validation
+// Ambil error validation
 $errors = $_SESSION['errors'] ?? [];
 unset($_SESSION['errors']);
 
@@ -66,10 +76,11 @@ unset($_SESSION['errors']);
 if (isset($_SESSION['old_data'])) {
 
     $data = $_SESSION['old_data'];
+
     unset($_SESSION['old_data']);
 
 }
 
-// Panggil fail interface
+// Papar borang
 require 'borang.view.php';
 ?>
